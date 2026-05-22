@@ -23,14 +23,14 @@ class TrendAnalyzer:
         for i, ta in enumerate(flat):
             if i in used:
                 continue
-            cluster = {"title": ta["title"], "platforms": [ta["platform"]], "total_heat": ta["hot_value"]}
+            cluster = {"title": ta["title"], "platforms": [ta["platform"]], "total_heat": int(ta["hot_value"]) if isinstance(ta["hot_value"], (str, int)) else 0}
             used.add(i)
             for j, tb in enumerate(flat[i+1:], i+1):
                 if j in used:
                     continue
                 if self._similarity(ta["title"], tb["title"]) >= self.threshold:
                     cluster["platforms"].append(tb["platform"])
-                    cluster["total_heat"] += tb["hot_value"]
+                    cluster["total_heat"] += int(tb["hot_value"]) if isinstance(tb["hot_value"], (str, int)) else 0
                     used.add(j)
             cluster["platforms"] = list(set(cluster["platforms"]))
             if len(cluster["platforms"]) >= 2:

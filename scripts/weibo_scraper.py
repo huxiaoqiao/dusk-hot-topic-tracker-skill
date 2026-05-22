@@ -41,7 +41,7 @@ class WeiboScraper:
                     topics.append({
                         "rank": idx,
                         "title": word,
-                        "hot_value": item.get("num", 0),
+                        "hot_value": int(item.get("num", 0) or 0),
                         "category": item.get("category", "其他"),
                         "url": f"https://s.weibo.com/weibo?q={quote(word)}",
                         "platform": "weibo"

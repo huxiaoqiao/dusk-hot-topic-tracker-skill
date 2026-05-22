@@ -56,7 +56,7 @@ class BaiduScraper:
                     topics.append({
                         "rank": idx,
                         "title": word,
-                        "hot_value": item.get("hotScore", 0),
+                        "hot_value": int(item.get("hotScore", 0) or 0),
                         "category": item.get("category", "其他"),
                         "url": f"https://www.baidu.com/s?wd={quote(word)}",
                         "platform": "baidu"

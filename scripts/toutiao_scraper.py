@@ -41,7 +41,7 @@ class ToutiaoScraper:
                     topics.append({
                         "rank": idx,
                         "title": title,
-                        "hot_value": item.get("HotValue", 0),
+                        "hot_value": int(item.get("HotValue", 0) or 0),
                         "category": item.get("Category", "其他"),
                         "url": f"https://www.toutiao.com/search/?keyword={quote(title)}",
                         "platform": "toutiao"
